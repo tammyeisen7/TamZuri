@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TamZuri · Seguimiento en directo</title>
+    <!-- Leaflet + OpenStreetMap: mapas gratuitos, sin clave de API -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="seguimiento">
+
+<header class="cabecera">
+    <div class="marca">TamZuri</div>
+    <div class="subtitulo">Acompañamiento seguro</div>
+</header>
+
+<main class="contenido">
+    <!-- Banda de estado: verde (todo bien), naranja (comprobando), roja (alerta), gris (finalizado) -->
+    <section id="estado" class="estado estado--cargando" role="status" aria-live="assertive">
+        <div class="estado__titulo" id="estadoTitulo">Cargando…</div>
+        <div class="estado__texto" id="estadoTexto"></div>
+    </section>
+
+    <div class="panel">
+        <div id="mapa" class="mapa" aria-label="Mapa con la posición en directo"></div>
+
+        <aside class="detalles">
+            <dl class="datos">
+                <div><dt>Destino</dt><dd id="destino">—</dd></div>
+                <div><dt>Distancia al destino</dt><dd id="distancia">—</dd></div>
+                <div><dt>Salida</dt><dd id="inicio">—</dd></div>
+                <div><dt>Última posición</dt><dd id="actualizado">—</dd></div>
+            </dl>
+
+            <a id="btnComoLlegar" class="boton boton--secundario" target="_blank" rel="noopener" hidden>
+                Abrir su posición en Google Maps
+            </a>
+
+            <h2 class="detalles__titulo">Avisos del trayecto</h2>
+            <ul id="incidencias" class="incidencias">
+                <li class="incidencias__vacio">Sin avisos por ahora.</li>
+            </ul>
+        </aside>
+    </div>
+// La  web del contacto pregunta a la API cada 5 s y cambia de color según el estado
+    <p class="pie">Esta página se actualiza sola cada 5 segundos. No necesitas instalar nada.</p>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/seguimiento.js"></script>
+</body>
+</html>

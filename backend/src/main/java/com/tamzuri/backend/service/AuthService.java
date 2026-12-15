@@ -31,7 +31,7 @@ public class AuthService {
         u.setPinSeguridad(passwordEncoder.encode(req.pin()));
         u.setTelefono(req.telefono());
         usuarioRepository.save(u);
-        return new AuthResponse(jwtService.generarToken(u), u.getId(), u.getNombre(), u.getEmail());
+        return new AuthResponse(jwtService.generarToken(u), u.getId(), u.getNombre(), u.getEmail(), u.getRol());
     }
 
     public AuthResponse login(LoginRequest req) {
@@ -43,6 +43,6 @@ public class AuthService {
         if (!u.isActivo()) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Usuario desactivado");
         }
-        return new AuthResponse(jwtService.generarToken(u), u.getId(), u.getNombre(), u.getEmail());
+        return new AuthResponse(jwtService.generarToken(u), u.getId(), u.getNombre(), u.getEmail(), u.getRol());
     }
 }

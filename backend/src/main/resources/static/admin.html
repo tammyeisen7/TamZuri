@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TamZuri · Administración</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+<header class="cabecera">
+    <div class="marca">TamZuri</div>
+    <div class="subtitulo">Panel de administración</div>
+</header>
+
+<main class="contenido">
+    <!-- Login del administrador (usa el mismo /api/auth/login que la app) -->
+    <form id="formLogin" class="tarjeta login">
+        <h2 style="margin:0">Acceso administrador</h2>
+        <input id="email" type="email" placeholder="Correo electrónico" autocomplete="username" required>
+        <input id="password" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+        <button class="boton" type="submit">Entrar</button>
+        <div id="errorLogin" class="error" role="alert"></div>
+    </form>
+
+    <section id="panel" class="oculto">
+        <div class="barra" style="justify-content:space-between;align-items:center">
+            <span>Sesión: <b id="nombreAdmin"></b></span>
+            <button id="btnSalir" class="boton boton--secundario" style="width:auto;margin:0">Cerrar sesión</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat"><b id="stUsuarios">–</b><span>Usuarios</span></div>
+            <div class="stat"><b id="stRutas">–</b><span>Trayectos totales</span></div>
+            <div class="stat"><b id="stCurso">–</b><span>Trayectos en curso</span></div>
+            <div class="stat"><b id="stAlerta">–</b><span>En alerta ahora</span></div>
+        </div>
+
+        <div class="tarjeta">
+            <form id="formBuscar" class="barra">
+                <input id="buscar" type="search" placeholder="Buscar por nombre o email">
+                <button class="boton" type="submit">Buscar</button>
+            </form>
+            <div id="errorPanel" class="error" role="alert"></div>
+            <div class="tabla-wrap">
+                <table>
+                    <thead>
+                    <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Rol</th><th>Trayectos</th><th>Activo</th><th></th></tr>
+                    </thead>
+                    <tbody id="filas"></tbody>
+                </table>
+            </div>
+            <div class="paginacion">
+                <button id="btnAnterior" class="boton boton--secundario" style="width:auto;margin:0">‹ Anterior</button>
+                <span id="infoPagina"></span>
+                <button id="btnSiguiente" class="boton boton--secundario" style="width:auto;margin:0">Siguiente ›</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+/* Estilos comunes del visor de seguimiento y del panel de administración.
+   Diseño "mobile first": el contacto suele abrir el enlace desde WhatsApp en el móvil (RNF-01). */
+:root {
+    --morado: #6a2c91;
+    --morado-claro: #f3ebf8;
+    --verde: #2e7d32;
+    --naranja: #ef6c00;
+    --rojo: #c62828;
+    --gris: #5f6368;
+    --texto: #1f1f1f;
+    --fondo: #faf8fc;
+    --borde: #e2d9ea;
+    --radio: 14px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto);
+    background: var(--fondo);
+    line-height: 1.45;
+}
+
+.cabecera {
+    background: var(--morado);
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+.marca { font-size: 1.35rem; font-weight: 700; letter-spacing: .3px; }
+.subtitulo { opacity: .85; font-size: .9rem; }
+
+.contenido { max-width: 1200px; margin: 0 auto; padding: 12px; }
+
+/* ---------- Banda de estado ---------- */
+.estado {
+    border-radius: var(--radio);
+    padding: 14px 16px;
+    color: #fff;
+    margin-bottom: 12px;
+    transition: background .3s;
+}
+.estado__titulo { font-size: 1.2rem; font-weight: 700; }
+.estado__texto { margin-top: 2px; }
+.estado--cargando { background: var(--gris); }
+.estado--ok { background: var(--verde); }
+.estado--aviso { background: var(--naranja); }
+.estado--alerta { background: var(--rojo); animation: latido 1.2s infinite; }
+.estado--fin { background: var(--morado); }
+.estado--error { background: var(--gris); }
+
+@keyframes latido {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, .6); }
+    50% { box-shadow: 0 0 0 10px rgba(198, 40, 40, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .estado--alerta { animation: none; } }
+
+/* ---------- Mapa + detalles ---------- */
+.panel { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.mapa {
+    height: 60vh;
+    min-height: 320px;
+    border-radius: var(--radio);
+    border: 1px solid var(--borde);
+    z-index: 0;
+}
+.detalles {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 14px 16px;
+}
+.detalles__titulo { font-size: 1rem; margin: 16px 0 8px; }
+
+.datos { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.datos dt { font-size: .8rem; color: var(--gris); }
+.datos dd { margin: 0; font-weight: 600; word-break: break-word; }
+
+@media (min-width: 900px) {
+    .panel { grid-template-columns: 2fr 1fr; }
+    .mapa { height: calc(100vh - 210px); }
+    .datos { grid-template-columns: 1fr; }
+}
+
+/* ---------- Marcadores ---------- */
+.marcador { border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.marcador--usuaria { background: var(--morado); }
+.marcador--alerta { background: var(--rojo); animation: latido 1.2s infinite; }
+.marcador--destino { background: var(--verde); border-radius: 4px; }
+.marcador--origen { background: var(--gris); }
+
+/* ---------- Incidencias ---------- */
+.incidencias { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.incidencias__vacio { color: var(--gris); }
+.incidencia {
+    display: flex; flex-direction: column;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border-left: 5px solid var(--gris);
+    background: #f6f6f6;
+}
+.incidencia span { font-size: .85rem; color: var(--gris); }
+.incidencia--pendiente { border-color: var(--naranja); background: #fff3e0; }
+.incidencia--resuelta { border-color: var(--verde); background: #e8f5e9; }
+.incidencia--alerta_enviada { border-color: var(--rojo); background: #ffebee; }
+
+/* ---------- Botones y formularios ---------- */
+.boton {
+    display: inline-block;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    background: var(--morado);
+    color: #fff;
+}
+.boton:hover { filter: brightness(1.08); }
+.boton--secundario { background: var(--morado-claro); color: var(--morado); width: 100%; margin-top: 14px; }
+.boton--peligro { background: #ffebee; color: var(--rojo); }
+.boton--ok { background: #e8f5e9; color: var(--verde); }
+.boton[disabled] { opacity: .5; cursor: default; }
+
+.pie { color: var(--gris); font-size: .85rem; text-align: center; margin: 14px 0 4px; }
+
+input {
+    font: inherit;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    width: 100%;
+}
+.error { color: var(--rojo); min-height: 1.3em; }
+
+/* ---------- Panel de administración ---------- */
+.tarjeta {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 16px;
+    margin-bottom: 12px;
+}
+.login { max-width: 380px; margin: 40px auto; display: grid; gap: 10px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.stat { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 12px 14px; }
+.stat b { display: block; font-size: 1.6rem; color: var(--morado); }
+.stat span { color: var(--gris); font-size: .85rem; }
+.barra { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.barra input { flex: 1; min-width: 180px; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+th { color: var(--gris); font-weight: 600; font-size: .85rem; }
+.etiqueta { padding: 2px 8px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.etiqueta--si { background: #e8f5e9; color: var(--verde); }
+.etiqueta--no { background: #ffebee; color: var(--rojo); }
+.paginacion { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 12px; }
+.oculto { display: none !important; }
